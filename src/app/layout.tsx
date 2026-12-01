@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Reco Autos",
-  description: "Panel de control de Reco Autos",
+  title: "Auto Matica",
+  description: "Panel de control de Auto Matica",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
