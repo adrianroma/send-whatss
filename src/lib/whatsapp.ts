@@ -19,7 +19,7 @@ function maskToken(token: string | undefined): string {
 export function getWhatsAppConfig(): WhatsAppConfig {
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   return {
-    apiVersion: process.env.WHATSAPP_API_VERSION || "v25.0",
+    apiVersion: process.env.WHATSAPP_API_VERSION || "v27.0",
     phoneNumberId: process.env.WHATSAPP_PHONE_NUMBER_ID,
     templateName: process.env.WHATSAPP_TEMPLATE_NAME || "hello_world",
     templateLanguage: process.env.WHATSAPP_TEMPLATE_LANGUAGE || "en_US",
@@ -46,7 +46,7 @@ export interface SendResult {
 export async function sendWhatsAppTemplate(to: string): Promise<SendResult> {
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
-  const apiVersion = process.env.WHATSAPP_API_VERSION || "v25.0";
+  const apiVersion = process.env.WHATSAPP_API_VERSION || "v27.0";
   const templateName = process.env.WHATSAPP_TEMPLATE_NAME || "hello_world";
   const templateLanguage = process.env.WHATSAPP_TEMPLATE_LANGUAGE || "en_US";
 
@@ -106,7 +106,7 @@ export interface TemplatesResult {
 export async function listWhatsAppTemplates(): Promise<TemplatesResult> {
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   const wabaId = process.env.WHATSAPP_BUSINESS_ACCOUNT_ID;
-  const apiVersion = process.env.WHATSAPP_API_VERSION || "v25.0";
+  const apiVersion = process.env.WHATSAPP_API_VERSION || "v27.0";
   const defaultTemplateName = process.env.WHATSAPP_TEMPLATE_NAME || "hello_world";
 
   if (!wabaId || !token) {
@@ -165,7 +165,7 @@ export async function listWhatsAppTemplates(): Promise<TemplatesResult> {
 export async function sendWhatsAppText(to: string, body: string): Promise<SendResult> {
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
-  const apiVersion = process.env.WHATSAPP_API_VERSION || "v25.0";
+  const apiVersion = process.env.WHATSAPP_API_VERSION || "v27.0";
 
   if (!token || !phoneNumberId) {
     throw new Error(
