@@ -1,0 +1,1 @@
+export { GET, POST } from "../api/whatsapp/webhook/route";
