@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { AI_MODEL, getAiClient } from "@/lib/openai";
 import { readFlow } from "@/lib/flow-store";
+import { answerFromDocuments } from "@/lib/rag";
 import {
   evalExpression,
   interpolate,
@@ -15,9 +16,9 @@ import {
 
 type ActionData = {
   text?: string;
-  actionType?: "api" | "file";
+  actionType?: "api" | "file" | "rag";
   method?: "GET" | "POST";
-  /** URL (api) or project path under public/ or configuration/ (file). Accepts {variables}. */
+  /** URL (api), project path under public/ or configuration/ (file) or question for the uploaded Documents (rag). Accepts {variables}. */
   target?: string;
 };
 type FNode = { id: string; type: string; data?: ActionData };
@@ -42,6 +43,13 @@ const ALLOWED_DIRS = ["public", "configuration"];
 async function runAction(node: FNode, target: string, message: string, history: ChatTurn[]) {
   const { actionType, method = "GET" } = node.data ?? {};
   if (!target) throw new Error("La acción no tiene destino configurado");
+
+  if (actionType === "rag") {
+    // Answers the question from the files loaded in dashboard > Documents.
+    const answer = await answerFromDocuments(target);
+    if (answer === null) throw new Error("No hay documentos cargados (o falta OPENAI_API_KEY)");
+    return answer.slice(0, MAX_DATA);
+  }
 
   if (actionType === "file") {
     const full = path.resolve(process.cwd(), target);

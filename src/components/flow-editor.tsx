@@ -36,7 +36,7 @@ type Kind =
   | "pause";
 type FlowNodeData = {
   text: string;
-  actionType?: "api" | "file";
+  actionType?: "api" | "file" | "rag";
   method?: "GET" | "POST";
   target?: string;
 };
@@ -131,11 +131,12 @@ function MessageNode({ id, type, data, selected }: NodeProps<FlowNode>) {
           <div className="flex gap-1">
             <select
               value={data.actionType ?? "api"}
-              onChange={(e) => updateNodeData(id, { actionType: e.target.value as "api" | "file" })}
+              onChange={(e) => updateNodeData(id, { actionType: e.target.value as "api" | "file" | "rag" })}
               className="rounded bg-white/60 p-1 dark:bg-black/30"
             >
               <option value="api">API</option>
               <option value="file">Archivo</option>
+              <option value="rag">Documents (RAG)</option>
             </select>
             {(data.actionType ?? "api") === "api" && (
               <select
@@ -151,7 +152,13 @@ function MessageNode({ id, type, data, selected }: NodeProps<FlowNode>) {
           <input
             value={data.target ?? ""}
             onChange={(e) => updateNodeData(id, { target: e.target.value })}
-            placeholder={(data.actionType ?? "api") === "api" ? "https://…" : "public/archivo.csv"}
+            placeholder={
+              (data.actionType ?? "api") === "api"
+                ? "https://…"
+                : data.actionType === "rag"
+                  ? "Pregunta para los documentos, ej. Contrato de {nombre}: {input}"
+                  : "public/archivo.csv"
+            }
             className="w-full rounded bg-white/60 p-1 outline-none dark:bg-black/30"
           />
         </div>

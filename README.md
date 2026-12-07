@@ -18,7 +18,7 @@ Next.js (App Router) base project with JWT-based authentication and a sample das
 ## Demo credentials
 
 ```
-email:    agente@recoautos.com
+email:    agente@aya.com
 password: +Segovia1
 ```
 

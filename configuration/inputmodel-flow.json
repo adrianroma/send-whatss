@@ -1,0 +1,750 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "position": {
+        "x": 600,
+        "y": 0
+      },
+      "data": {
+        "text": ""
+      }
+    },
+    {
+      "id": "req_hello",
+      "type": "userRequest",
+      "position": {
+        "x": 300,
+        "y": 140
+      },
+      "data": {
+        "text": "Primer mensaje del usuario: un saludo, una pregunta o su nombre completo"
+      }
+    },
+    {
+      "id": "req_clear",
+      "type": "userRequest",
+      "position": {
+        "x": 900,
+        "y": 140
+      },
+      "data": {
+        "text": "El usuario escribe 'limpiar' o pide reiniciar la conversación"
+      }
+    },
+    {
+      "id": "det_name",
+      "type": "determine",
+      "position": {
+        "x": 300,
+        "y": 290
+      },
+      "data": {
+        "text": "Responde Sí si el mensaje del usuario es un nombre completo de persona (nombre y apellido). Responde No en cualquier otro caso (saludo, pregunta, un solo nombre)."
+      }
+    },
+    {
+      "id": "ask_name",
+      "type": "botRequest",
+      "position": {
+        "x": 0,
+        "y": 440
+      },
+      "data": {
+        "text": "👋 Soy su asistente AARCO. Por favor, proporciona tu nombre completo para continuar."
+      }
+    },
+    {
+      "id": "res_name",
+      "type": "userResponse",
+      "position": {
+        "x": 0,
+        "y": 590
+      },
+      "data": {
+        "text": "El usuario escribe su nombre completo"
+      }
+    },
+    {
+      "id": "find",
+      "type": "action",
+      "position": {
+        "x": 600,
+        "y": 440
+      },
+      "data": {
+        "text": "[buscar_contrato]\n{nombre} = {input}\nBuscar el contrato del usuario en los documentos",
+        "actionType": "rag",
+        "target": "Busca el contrato a nombre de {nombre}. Indica número de contratante, nombre, plan, fecha de inicio, fecha de vencimiento, cobertura, servicios y condiciones. Si no existe un contrato de esa persona responde únicamente NO_ENCONTRADO."
+      }
+    },
+    {
+      "id": "det_found",
+      "type": "determine",
+      "position": {
+        "x": 600,
+        "y": 600
+      },
+      "data": {
+        "text": "Responde Sí si los datos obtenidos describen un contrato encontrado para el usuario. Responde No si indican NO_ENCONTRADO, que no hay información o un error."
+      }
+    },
+    {
+      "id": "not_found",
+      "type": "botResponse",
+      "position": {
+        "x": 300,
+        "y": 760
+      },
+      "data": {
+        "text": "No encontré un contrato a nombre de {nombre}. Verifica que sea tu nombre completo tal como aparece en tu póliza."
+      }
+    },
+    {
+      "id": "found",
+      "type": "botResponse",
+      "position": {
+        "x": 900,
+        "y": 760
+      },
+      "data": {
+        "text": "{contrato} = {data}\n✅ Encontré su contrato, {nombre}."
+      }
+    },
+    {
+      "id": "menu",
+      "type": "botRequest",
+      "position": {
+        "x": 900,
+        "y": 910
+      },
+      "data": {
+        "text": "Elige una opción (escribe el número o tu pregunta):\n1. Fecha de inicio del seguro ⭐\n2. Fecha de vencimiento del seguro 🛑\n3. Tipo de plan del seguro 📝\n4. Cobertura del seguro ☂️\n5. Condiciones del contrato 🎯\n6. Descargar póliza 📃\n7. Hospitales y clínicas disponibles 🏨\n8. Consulta específica de tu contrato 👀\nEscribe «limpiar» para reiniciar."
+      }
+    },
+    {
+      "id": "more",
+      "type": "botResponse",
+      "position": {
+        "x": 900,
+        "y": 1640
+      },
+      "data": {
+        "text": "¿Puedo ayudarte con algo más?"
+      }
+    },
+    {
+      "id": "opt1",
+      "type": "userResponse",
+      "position": {
+        "x": 0,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 1: fecha de inicio del seguro (el usuario escribe 1 o pregunta cuándo inicia)"
+      }
+    },
+    {
+      "id": "act1",
+      "type": "action",
+      "position": {
+        "x": 0,
+        "y": 1220
+      },
+      "data": {
+        "text": "[consulta_1]\nConsultar el contrato",
+        "actionType": "rag",
+        "target": "Contrato de {nombre}: ¿cuál es la fecha de inicio del seguro? Responde en una frase."
+      }
+    },
+    {
+      "id": "out1",
+      "type": "botResponse",
+      "position": {
+        "x": 0,
+        "y": 1400
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "opt2",
+      "type": "userResponse",
+      "position": {
+        "x": 300,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 2: fecha de vencimiento del seguro (el usuario escribe 2 o pregunta cuándo vence)"
+      }
+    },
+    {
+      "id": "act2",
+      "type": "action",
+      "position": {
+        "x": 300,
+        "y": 1220
+      },
+      "data": {
+        "text": "[consulta_2]\nConsultar el contrato",
+        "actionType": "rag",
+        "target": "Contrato de {nombre}: ¿cuál es la fecha de vencimiento del seguro? Responde en una frase."
+      }
+    },
+    {
+      "id": "out2",
+      "type": "botResponse",
+      "position": {
+        "x": 300,
+        "y": 1400
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "opt3",
+      "type": "userResponse",
+      "position": {
+        "x": 600,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 3: tipo de plan del seguro (el usuario escribe 3 o pregunta qué plan tiene)"
+      }
+    },
+    {
+      "id": "act3",
+      "type": "action",
+      "position": {
+        "x": 600,
+        "y": 1220
+      },
+      "data": {
+        "text": "[consulta_3]\nConsultar el contrato",
+        "actionType": "rag",
+        "target": "Contrato de {nombre}: ¿cuál es el tipo de plan del seguro? Responde breve."
+      }
+    },
+    {
+      "id": "out3",
+      "type": "botResponse",
+      "position": {
+        "x": 600,
+        "y": 1400
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "opt4",
+      "type": "userResponse",
+      "position": {
+        "x": 900,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 4: cobertura del seguro (el usuario escribe 4 o pregunta qué cubre)"
+      }
+    },
+    {
+      "id": "act4",
+      "type": "action",
+      "position": {
+        "x": 900,
+        "y": 1220
+      },
+      "data": {
+        "text": "[consulta_4]\nConsultar el contrato",
+        "actionType": "rag",
+        "target": "Contrato de {nombre}: ¿qué cobertura tiene el seguro? Responde breve y con viñetas."
+      }
+    },
+    {
+      "id": "out4",
+      "type": "botResponse",
+      "position": {
+        "x": 900,
+        "y": 1400
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "opt5",
+      "type": "userResponse",
+      "position": {
+        "x": 1200,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 5: condiciones del contrato (el usuario escribe 5 o pregunta por las condiciones)"
+      }
+    },
+    {
+      "id": "act5",
+      "type": "action",
+      "position": {
+        "x": 1200,
+        "y": 1220
+      },
+      "data": {
+        "text": "[consulta_5]\nConsultar el contrato",
+        "actionType": "rag",
+        "target": "Contrato de {nombre}: lista las condiciones del contrato con viñetas."
+      }
+    },
+    {
+      "id": "out5",
+      "type": "botResponse",
+      "position": {
+        "x": 1200,
+        "y": 1400
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "opt6",
+      "type": "userResponse",
+      "position": {
+        "x": 1500,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 6: descargar la póliza (el usuario escribe 6 o pide el archivo/PDF de su póliza)"
+      }
+    },
+    {
+      "id": "pre6",
+      "type": "botResponse",
+      "position": {
+        "x": 1500,
+        "y": 1220
+      },
+      "data": {
+        "text": "📃 Aún no puedo enviar el archivo por WhatsApp, pero este es el resumen de su póliza:"
+      }
+    },
+    {
+      "id": "act6",
+      "type": "action",
+      "position": {
+        "x": 1500,
+        "y": 1400
+      },
+      "data": {
+        "text": "[resumen_poliza]\nResumir la póliza",
+        "actionType": "rag",
+        "target": "Resume el contrato de {nombre}: plan, vigencia (inicio y vencimiento), cobertura, servicios y condiciones. Usa viñetas cortas."
+      }
+    },
+    {
+      "id": "out6",
+      "type": "botResponse",
+      "position": {
+        "x": 1500,
+        "y": 1580
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "opt7",
+      "type": "userResponse",
+      "position": {
+        "x": 1800,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 7: hospitales y clínicas disponibles, o el usuario tuvo un accidente o emergencia de salud y necesita un hospital (o escribe 7)"
+      }
+    },
+    {
+      "id": "ask_loc",
+      "type": "botRequest",
+      "position": {
+        "x": 1800,
+        "y": 1220
+      },
+      "data": {
+        "text": "Indícame tu ubicación actual: calle o colonia y ciudad o estado."
+      }
+    },
+    {
+      "id": "res_loc",
+      "type": "userResponse",
+      "position": {
+        "x": 1800,
+        "y": 1370
+      },
+      "data": {
+        "text": "{ubicacion} = {input}"
+      }
+    },
+    {
+      "id": "act7",
+      "type": "action",
+      "position": {
+        "x": 1800,
+        "y": 1500
+      },
+      "data": {
+        "text": "[hospitales]\nBuscar hospitales cercanos",
+        "actionType": "rag",
+        "target": "Hospitales y clínicas cubiertos cerca de: {ubicacion}. Lista nombre, localidad y estado. Si no hay datos para esa zona, dilo."
+      }
+    },
+    {
+      "id": "out7",
+      "type": "botResponse",
+      "position": {
+        "x": 1800,
+        "y": 1680
+      },
+      "data": {
+        "text": "🏨 {data}"
+      }
+    },
+    {
+      "id": "opt8",
+      "type": "userResponse",
+      "position": {
+        "x": 2100,
+        "y": 1060
+      },
+      "data": {
+        "text": "Opción 8: cualquier otra consulta específica sobre su contrato, el seguro, los servicios de AYA o los requisitos para ingresar a un hospital (o escribe 8)"
+      }
+    },
+    {
+      "id": "act8",
+      "type": "action",
+      "position": {
+        "x": 2100,
+        "y": 1220
+      },
+      "data": {
+        "text": "[consulta_especifica]\n{consulta} = {input}\nResponder la consulta con los documentos",
+        "actionType": "rag",
+        "target": "Contrato de {nombre}. Pregunta del usuario: {consulta}"
+      }
+    },
+    {
+      "id": "out8",
+      "type": "botResponse",
+      "position": {
+        "x": 2100,
+        "y": 1400
+      },
+      "data": {
+        "text": "{data}"
+      }
+    },
+    {
+      "id": "menu_clear",
+      "type": "userResponse",
+      "position": {
+        "x": 2400,
+        "y": 1060
+      },
+      "data": {
+        "text": "El usuario escribe 'limpiar' o quiere reiniciar la conversación"
+      }
+    },
+    {
+      "id": "reset",
+      "type": "botResponse",
+      "position": {
+        "x": 1500,
+        "y": 290
+      },
+      "data": {
+        "text": "Conversación reiniciada. Por favor, proporciona tu nombre completo para continuar."
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "position": {
+        "x": 1500,
+        "y": 440
+      },
+      "data": {
+        "text": ""
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_start_req_hello",
+      "source": "start",
+      "target": "req_hello"
+    },
+    {
+      "id": "e_start_req_clear",
+      "source": "start",
+      "target": "req_clear"
+    },
+    {
+      "id": "e_req_hello_det_name",
+      "source": "req_hello",
+      "target": "det_name"
+    },
+    {
+      "id": "e_det_name_ask_name_no",
+      "source": "det_name",
+      "target": "ask_name",
+      "sourceHandle": "no"
+    },
+    {
+      "id": "e_ask_name_res_name",
+      "source": "ask_name",
+      "target": "res_name"
+    },
+    {
+      "id": "e_res_name_det_name",
+      "source": "res_name",
+      "target": "det_name"
+    },
+    {
+      "id": "e_det_name_find_yes",
+      "source": "det_name",
+      "target": "find",
+      "sourceHandle": "yes"
+    },
+    {
+      "id": "e_find_det_found",
+      "source": "find",
+      "target": "det_found"
+    },
+    {
+      "id": "e_det_found_not_found_no",
+      "source": "det_found",
+      "target": "not_found",
+      "sourceHandle": "no"
+    },
+    {
+      "id": "e_not_found_ask_name",
+      "source": "not_found",
+      "target": "ask_name"
+    },
+    {
+      "id": "e_det_found_found_yes",
+      "source": "det_found",
+      "target": "found",
+      "sourceHandle": "yes"
+    },
+    {
+      "id": "e_found_menu",
+      "source": "found",
+      "target": "menu"
+    },
+    {
+      "id": "e_more_menu",
+      "source": "more",
+      "target": "menu"
+    },
+    {
+      "id": "e_menu_opt1",
+      "source": "menu",
+      "target": "opt1"
+    },
+    {
+      "id": "e_opt1_act1",
+      "source": "opt1",
+      "target": "act1"
+    },
+    {
+      "id": "e_act1_out1",
+      "source": "act1",
+      "target": "out1"
+    },
+    {
+      "id": "e_out1_more",
+      "source": "out1",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt2",
+      "source": "menu",
+      "target": "opt2"
+    },
+    {
+      "id": "e_opt2_act2",
+      "source": "opt2",
+      "target": "act2"
+    },
+    {
+      "id": "e_act2_out2",
+      "source": "act2",
+      "target": "out2"
+    },
+    {
+      "id": "e_out2_more",
+      "source": "out2",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt3",
+      "source": "menu",
+      "target": "opt3"
+    },
+    {
+      "id": "e_opt3_act3",
+      "source": "opt3",
+      "target": "act3"
+    },
+    {
+      "id": "e_act3_out3",
+      "source": "act3",
+      "target": "out3"
+    },
+    {
+      "id": "e_out3_more",
+      "source": "out3",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt4",
+      "source": "menu",
+      "target": "opt4"
+    },
+    {
+      "id": "e_opt4_act4",
+      "source": "opt4",
+      "target": "act4"
+    },
+    {
+      "id": "e_act4_out4",
+      "source": "act4",
+      "target": "out4"
+    },
+    {
+      "id": "e_out4_more",
+      "source": "out4",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt5",
+      "source": "menu",
+      "target": "opt5"
+    },
+    {
+      "id": "e_opt5_act5",
+      "source": "opt5",
+      "target": "act5"
+    },
+    {
+      "id": "e_act5_out5",
+      "source": "act5",
+      "target": "out5"
+    },
+    {
+      "id": "e_out5_more",
+      "source": "out5",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt6",
+      "source": "menu",
+      "target": "opt6"
+    },
+    {
+      "id": "e_opt6_pre6",
+      "source": "opt6",
+      "target": "pre6"
+    },
+    {
+      "id": "e_pre6_act6",
+      "source": "pre6",
+      "target": "act6"
+    },
+    {
+      "id": "e_act6_out6",
+      "source": "act6",
+      "target": "out6"
+    },
+    {
+      "id": "e_out6_more",
+      "source": "out6",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt7",
+      "source": "menu",
+      "target": "opt7"
+    },
+    {
+      "id": "e_opt7_ask_loc",
+      "source": "opt7",
+      "target": "ask_loc"
+    },
+    {
+      "id": "e_ask_loc_res_loc",
+      "source": "ask_loc",
+      "target": "res_loc"
+    },
+    {
+      "id": "e_res_loc_act7",
+      "source": "res_loc",
+      "target": "act7"
+    },
+    {
+      "id": "e_act7_out7",
+      "source": "act7",
+      "target": "out7"
+    },
+    {
+      "id": "e_out7_more",
+      "source": "out7",
+      "target": "more"
+    },
+    {
+      "id": "e_menu_opt8",
+      "source": "menu",
+      "target": "opt8"
+    },
+    {
+      "id": "e_opt8_act8",
+      "source": "opt8",
+      "target": "act8"
+    },
+    {
+      "id": "e_act8_out8",
+      "source": "act8",
+      "target": "out8"
+    },
+    {
+      "id": "e_out8_more",
+      "source": "out8",
+      "target": "more"
+    },
+    {
+      "id": "e_req_clear_reset",
+      "source": "req_clear",
+      "target": "reset"
+    },
+    {
+      "id": "e_menu_menu_clear",
+      "source": "menu",
+      "target": "menu_clear"
+    },
+    {
+      "id": "e_menu_clear_reset",
+      "source": "menu_clear",
+      "target": "reset"
+    },
+    {
+      "id": "e_reset_end",
+      "source": "reset",
+      "target": "end"
+    }
+  ]
+}
