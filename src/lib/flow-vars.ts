@@ -19,7 +19,7 @@ export function splitNodeName(text: string): { name: string | null; body: string
   return m ? { name: m[1], body: text.slice(m[0].length) } : { name: null, body: text };
 }
 
-export const RESERVED_VARS = ["input", "output", "data"];
+export const RESERVED_VARS = ["input", "output", "data", "channel"];
 
 export function show(v: string | null | undefined) {
   return v === undefined ? "{undefined}" : v === null ? "{null}" : v;

@@ -32,7 +32,7 @@ async function handleMessage(msg: IncomingMessage) {
 
   const session = getSession(msg.from);
   try {
-    const result = await runFlow(text, session.cursor, session.history.slice(-6), session.vars);
+    const result = await runFlow(text, session.cursor, session.history.slice(-6), session.vars, "whatsapp");
 
     // The flow found nothing to say: answer from the uploaded documents (RAG) instead.
     if (result.replies.length === 1 && result.replies[0].text === FALLBACK) {

@@ -25,6 +25,7 @@ type FNode = { id: string; type: string; data?: ActionData };
 type FEdge = { id: string; source: string; target: string; sourceHandle?: string | null };
 
 export type ChatTurn = { role: "user" | "bot"; text: string };
+export type FlowChannel = "web" | "whatsapp";
 export type StoredVars = Record<string, string | null>;
 export type ChatResult = {
   replies: { kind: "botResponse" | "botRequest"; text: string }[];
@@ -103,7 +104,8 @@ export async function runFlow(
   message: string,
   cursor: string | null,
   history: ChatTurn[],
-  stored: StoredVars = {}
+  stored: StoredVars = {},
+  channel: FlowChannel = "web"
 ): Promise<ChatResult> {
   const flow = await readFlow();
   const nodes = (flow?.nodes ?? []) as FNode[];
@@ -127,10 +129,11 @@ export async function runFlow(
   let stopped = false;
 
   // {input} is always what the user really typed; {output} is what the last node generated.
-  const vars: Vars = { ...stored, input: message, output: null };
+  const vars: Vars = { ...stored, channel, input: message, output: null };
   delete vars.data;
 
   const assign = (name: string, raw: string) => {
+    if (name === "channel") return;
     const value = interpolate(raw, vars).trim();
     if (value === "{undefined}") delete vars[name];
     else vars[name] = value === "{null}" ? null : value;
@@ -151,7 +154,7 @@ export async function runFlow(
   let userContext = "";
   const withContext = (s: string) => {
     const known = Object.entries(vars)
-      .filter(([k, v]) => v !== undefined && !RESERVED_VARS.includes(k))
+      .filter(([k, v]) => v !== undefined && (!RESERVED_VARS.includes(k) || k === "channel"))
       .map(([k, v]) => `{${k}} = ${show(v).slice(0, 200)}`);
     return (
       s +
