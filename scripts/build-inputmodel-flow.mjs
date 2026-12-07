@@ -1,4 +1,4 @@
-// Builds configuration/inputmodel-flow.json: the AARCO insurance agent (from inputModel.ts)
+// Builds configuration/inputmodel-flow.json: the AYA insurance agent (from inputModel.ts)
 // expressed as a flow for this app's flow engine.
 //
 //   node scripts/build-inputmodel-flow.mjs
@@ -35,7 +35,7 @@ N(
 );
 E("req_hello", "det_name");
 
-N("ask_name", "botRequest", 0, 440, "👋 Soy su asistente AARCO. Por favor, proporciona tu nombre completo para continuar.");
+N("ask_name", "botRequest", 0, 440, "👋 Soy su asistente AYA. Por favor, proporciona tu nombre completo para continuar.");
 N("res_name", "userResponse", 0, 590, "El usuario escribe su nombre completo");
 E("det_name", "ask_name", "no");
 E("ask_name", "res_name");
