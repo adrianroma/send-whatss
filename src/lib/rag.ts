@@ -7,7 +7,7 @@ import type { ChatTurn } from "@/lib/flow-engine";
 
 // RAG over uploaded documents:
 //   upload -> extract text -> chunk -> embed (OpenAI) -> store in Redis
-//   question -> embed -> cosine search over chunks -> answer with the chat model (DeepSeek)
+//   question -> embed -> cosine search over chunks -> answer with the OpenAI chat model
 // Vectors are scored in JS (no RediSearch module needed), which is plenty for a few hundred chunks.
 
 const DOCS_KEY = "rag:docs"; // hash: docId -> DocumentMeta (JSON)
