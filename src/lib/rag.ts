@@ -12,6 +12,7 @@ import type { ChatTurn } from "@/lib/flow-engine";
 
 const DOCS_KEY = "rag:docs"; // hash: docId -> DocumentMeta (JSON)
 const CHUNKS_KEY = "rag:chunks"; // hash: `${docId}:${n}` -> { t: text, e: base64 float32 }
+const FILES_KEY = "rag:files"; // hash: docId -> original PDF (base64)
 const EMBEDDING_MODEL = process.env.OPENAI_EMBEDDING_MODEL || "text-embedding-3-small";
 const EMBEDDING_DIMS = 512;
 const CHUNK_SIZE = 1000;
@@ -27,6 +28,7 @@ export type DocumentMeta = {
   size: number;
   chunks: number;
   createdAt: string;
+  originalAvailable?: boolean;
 };
 
 let embedClient: OpenAI | null = null;
@@ -113,11 +115,15 @@ export async function addDocument(name: string, data: Uint8Array): Promise<Docum
     size: data.byteLength,
     chunks: chunks.length,
     createdAt: new Date().toISOString(),
+    originalAvailable: name.toLowerCase().endsWith(".pdf"),
   };
 
   const entries: Record<string, string> = {};
   chunks.forEach((t, i) => (entries[`${meta.id}:${i}`] = JSON.stringify({ t, e: encode(vectors[i]) })));
   await redis.hSet(CHUNKS_KEY, entries);
+  if (meta.originalAvailable) {
+    await redis.hSet(FILES_KEY, meta.id, Buffer.from(data).toString("base64"));
+  }
   await redis.hSet(DOCS_KEY, meta.id, JSON.stringify(meta));
   return meta;
 }
@@ -129,6 +135,19 @@ export async function listDocuments(): Promise<DocumentMeta[]> {
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
+export async function getPdfDocument(id: string) {
+  const redis = await requireRedis();
+  const [rawMeta, encodedFile] = await Promise.all([
+    redis.hGet(DOCS_KEY, id),
+    redis.hGet(FILES_KEY, id),
+  ]);
+  if (!rawMeta || !encodedFile) return null;
+
+  const meta = JSON.parse(rawMeta) as DocumentMeta;
+  if (!meta.name.toLowerCase().endsWith(".pdf")) return null;
+  return { name: meta.name, data: Buffer.from(encodedFile, "base64") };
+}
+
 export async function deleteDocument(id: string): Promise<boolean> {
   const redis = await requireRedis();
   const raw = await redis.hGet(DOCS_KEY, id);
@@ -136,6 +155,7 @@ export async function deleteDocument(id: string): Promise<boolean> {
   const meta = JSON.parse(raw) as DocumentMeta;
   const fields = Array.from({ length: meta.chunks }, (_, i) => `${id}:${i}`);
   if (fields.length) await redis.hDel(CHUNKS_KEY, fields);
+  await redis.hDel(FILES_KEY, id);
   await redis.hDel(DOCS_KEY, id);
   return true;
 }

@@ -2,7 +2,14 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type Doc = { id: string; name: string; size: number; chunks: number; createdAt: string };
+type Doc = {
+  id: string;
+  name: string;
+  size: number;
+  chunks: number;
+  createdAt: string;
+  originalAvailable?: boolean;
+};
 type UploadResult = { name: string; ok: boolean; error?: string; chunks?: number };
 
 const card =
@@ -131,12 +138,28 @@ export function DocumentsManager() {
                   {kb(d.size)} · {d.chunks} fragmentos · {new Date(d.createdAt).toLocaleString()}
                 </p>
               </div>
-              <button
-                onClick={() => remove(d)}
-                className="rounded-lg px-2 py-1 text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
-              >
-                Eliminar
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {d.originalAvailable ? (
+                  <a
+                    href={`/api/documents/${encodeURIComponent(d.id)}/file`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-lg border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                  >
+                    Ver PDF
+                  </a>
+                ) : d.name.toLowerCase().endsWith(".pdf") ? (
+                  <span className="text-xs text-slate-400" title="Vuelve a cargar el PDF para habilitar la vista previa">
+                    Sin original
+                  </span>
+                ) : null}
+                <button
+                  onClick={() => remove(d)}
+                  className="rounded-lg px-2 py-1 text-xs text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
+                >
+                  Eliminar
+                </button>
+              </div>
             </li>
           ))}
         </ul>
