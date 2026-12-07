@@ -52,8 +52,8 @@ async function runAction(node: FNode, target: string, message: string, history: 
   }
 
   if (actionType === "file") {
-    const full = path.resolve(process.cwd(), target);
-    const allowed = ALLOWED_DIRS.some((d) => full.startsWith(path.resolve(process.cwd(), d) + path.sep));
+    const full = path.resolve(/*turbopackIgnore: true*/ process.cwd(), target);
+    const allowed = ALLOWED_DIRS.some((d) => full.startsWith(path.resolve(/*turbopackIgnore: true*/ process.cwd(), d) + path.sep));
     if (!allowed) throw new Error(`Solo se permiten archivos en ${ALLOWED_DIRS.join(" o ")}/`);
     return (await readFile(full, "utf8")).slice(0, MAX_DATA);
   }
