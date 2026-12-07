@@ -34,7 +34,7 @@ export type ChatResult = {
   vars: StoredVars;
 };
 
-const FALLBACK = "Lo siento, no encontré una respuesta para eso.";
+export const FALLBACK ="Lo siento, no encontré una respuesta para eso.";
 const MAX_STEPS = 25;
 const MAX_DATA = 6000;
 const ALLOWED_DIRS = ["public", "configuration"];

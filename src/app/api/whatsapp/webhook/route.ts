@@ -1,7 +1,8 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { after, NextResponse } from "next/server";
 import { firstSeen, getSession } from "@/lib/chat-sessions";
-import { runFlow } from "@/lib/flow-engine";
+import { FALLBACK, runFlow } from "@/lib/flow-engine";
+import { answerFromDocuments } from "@/lib/rag";
 import { sendWhatsAppText } from "@/lib/whatsapp";
 
 type IncomingMessage = { id: string; from: string; type: string; text?: { body?: string } };
@@ -32,6 +33,16 @@ async function handleMessage(msg: IncomingMessage) {
   const session = getSession(msg.from);
   try {
     const result = await runFlow(text, session.cursor, session.history.slice(-6), session.vars);
+
+    // The flow found nothing to say: answer from the uploaded documents (RAG) instead.
+    if (result.replies.length === 1 && result.replies[0].text === FALLBACK) {
+      const answer = await answerFromDocuments(text, session.history).catch((err) => {
+        console.error("rag error", err);
+        return null;
+      });
+      if (answer) result.replies = [{ kind: "botResponse", text: answer }];
+    }
+
     session.cursor = result.cursor;
     session.vars = result.vars;
     session.history.push({ role: "user", text });

@@ -16,7 +16,8 @@
     "openai": "^7.38.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "redis": "^6.3.0"
+    "redis": "^6.3.0",
+    "unpdf": "^2.2.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
